@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单的网页交互</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            text-align: center;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="message">Hello</h1>
+        <div>
+            <button onclick="handleClick()">按钮1</button>
+            <button onclick="handleClick()">按钮2</button>
+            <button onclick="handleClick()">按钮3</button>
+            <button onclick="handleClick()">按钮4</button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+
+        function handleClick() {
+            clickCount++;
+            if (clickCount === 100) {
+                document.getElementById('message').innerText = '彩蛋';
+            } else if (Math.random() < 0.05) {
+                window.location.href = 'https://www.4399.com';
+            } else if (Math.random() < 0.25) {
+                document.body.innerHTML = '<h1 style="text-align:center; margin-top:50px;">你被骗了！</h1>';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
